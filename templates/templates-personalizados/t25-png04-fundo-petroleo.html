@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080">
+  <link href="https://fonts.googleapis.com/css2?family={{FONT_FAMILY}}:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      font-family: '{{FONT_FAMILY}}', sans-serif;
+      position: relative;
+    }
+
+    /*
+     * CAMADA 1 — foto selecionada pelo Thiago
+     * PNG 04 é fundo petróleo liso e sólido (sem área transparente para foto)
+     * A foto fica abaixo mas completamente coberta pelo PNG
+     */
+    .layer-photo {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .layer-photo img {
+      width: 1080px;
+      height: 1350px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /*
+     * CAMADA 2 — PNG 04 fundo petróleo liso
+     * Cobre toda a imagem com cor sólida petróleo texturizada
+     */
+    .layer-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    .layer-overlay img {
+      width: 1080px;
+      height: 1350px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /*
+     * CAMADA 3 — texto centralizado na área petróleo
+     * Texto em branco, centralizado no frame inteiro
+     */
+    .zone-content {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1350px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 120px;
+      gap: 28px;
+    }
+
+    .zone-pre-headline {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #4BBFD6;
+      text-align: center;
+      display: none;
+    }
+
+    .zone-headline {
+      font-size: 72px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #FFFFFF;
+      text-align: center;
+    }
+
+    .zone-headline .destaque {
+      color: #4BBFD6;
+    }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: #4BBFD6;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .zone-subheadline {
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: rgba(255,255,255,0.85);
+      text-align: center;
+      max-width: 780px;
+    }
+
+    .zone-cta {
+      font-size: 16px;
+      font-weight: 700;
+      color: #4BBFD6;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CAMADA 1: foto selecionada pelo agente Thiago (coberta pelo PNG sólido) -->
+  <div class="layer-photo">
+    <img src="{{IMAGE_URL}}" alt="{{IMAGE_ALT}}">
+  </div>
+
+  <!-- CAMADA 2: PNG 04 — fundo petróleo liso texturizado -->
+  <div class="layer-overlay">
+    <img src="../_assets/referencias/PNG-04-fundo-petroleo.png" alt="overlay">
+  </div>
+
+  <!-- CAMADA 3: texto centralizado -->
+  <div class="zone-content">
+    <div class="zone-pre-headline">{{PRE_HEADLINE}}</div>
+    <div class="zone-headline">{{HEADLINE}}</div>
+    <div class="divider"></div>
+    <div class="zone-subheadline">{{SUBHEADLINE}}</div>
+    <div class="zone-cta">{{CTA}}</div>
+  </div>
+
+</body>
+</html>

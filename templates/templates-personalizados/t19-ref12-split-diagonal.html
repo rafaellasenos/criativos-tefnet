@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080">
+  <link href="https://fonts.googleapis.com/css2?family={{FONT_FAMILY}}:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      font-family: '{{FONT_FAMILY}}', sans-serif;
+      position: relative;
+    }
+
+    /* FUNDO: imagem original da referência */
+    .bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .bg img {
+      width: 1080px;
+      height: 1350px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /*
+     * ZONA DE TEXTO: metade ciano esquerda
+     * O split diagonal ocorre em ~65% da largura (700px).
+     * Texto fica na coluna ciano: left 108px, width ~520px.
+     * Altura livre: 108px → 1242px (excluindo margens seguras).
+     */
+    .zone-content {
+      position: absolute;
+      left: 108px;
+      top: 108px;
+      width: 520px;
+      height: 1134px;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    /* ZONA: Pre-headline */
+    .zone-pre-headline {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.75);
+      display: none;
+    }
+
+    /* ZONA: Headline */
+    .zone-headline {
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1.12;
+      color: #FFFFFF;
+    }
+
+    .zone-headline .destaque {
+      background: {{COLOR_SECONDARY}};
+      padding: 0 10px;
+      border-radius: 4px;
+    }
+
+    /* Linha divisória */
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.55);
+      flex-shrink: 0;
+    }
+
+    /* ZONA: Subheadline */
+    .zone-subheadline {
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* ZONA: CTA */
+    .zone-cta {
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Imagem original da referência como fundo -->
+  <div class="bg">
+    <img src="../_assets/referencias/Post 12-split-diagonal.png" alt="Fundo">
+  </div>
+
+  <!-- Logo canto superior esquerdo -->
+  <div style="position:absolute;left:108px;top:90px;z-index:2;">
+    <img src="../_assets/logo-light.png" alt="TEF.NET" style="height:44px;width:auto;object-fit:contain;">
+  </div>
+
+  <!-- Texto sobreposto na coluna ciano esquerda -->
+  <div class="zone-content">
+    <div class="zone-pre-headline">{{PRE_HEADLINE}}</div>
+    <div class="zone-headline">{{HEADLINE}}</div>
+    <div class="divider"></div>
+    <div class="zone-subheadline">{{SUBHEADLINE}}</div>
+    <div class="zone-cta">{{CTA}}</div>
+  </div>
+
+</body>
+</html>

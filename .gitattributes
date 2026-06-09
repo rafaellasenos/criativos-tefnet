@@ -1,0 +1,7 @@
+# Normaliza fins de linha — evita ruído de CRLF/LF entre Windows e outros SOs
+* text=auto eol=lf
+
+# Binários — nunca normalizar
+*.png binary
+*.jpg binary
+*.jpeg binary

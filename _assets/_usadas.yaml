@@ -1,0 +1,19 @@
+# Histórico de Imagens Usadas — controle anti-repetição do Thiago
+#
+# ─── O que é ────────────────────────────────────────────────────────────
+# Registra toda foto baixada e usada numa arte, para o Thiago não repetir
+# a mesma imagem em runs próximas. Espelha o cooldown de template do Felipe.
+#
+# ─── Regras ─────────────────────────────────────────────────────────────
+# 1. Thiago consulta este arquivo ANTES de escolher uma imagem.
+# 2. Imagem com pexels_id já listado dentro de `cooldown_days` → descartar,
+#    escolher o próximo candidato da shortlist.
+# 3. Após usar uma imagem nova, Thiago adiciona a entrada aqui.
+# 4. Também evitar reusar o mesmo `query` exato em runs consecutivas —
+#    variar o contexto (varejo, restaurante, posto, etc.).
+
+config:
+  cooldown_days: 45          # dias mínimos antes de repetir a mesma foto
+  avoid_same_query_runs: 3   # não repetir o mesmo termo de busca em N runs seguidas
+
+used: []

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080">
+  <link href="https://fonts.googleapis.com/css2?family={{FONT_FAMILY}}:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      font-family: '{{FONT_FAMILY}}', sans-serif;
+      position: relative;
+    }
+
+    /* FUNDO: imagem original da referência (foto de terminal + overlay azul) */
+    .bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .bg img {
+      width: 1080px;
+      height: 1350px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /*
+     * ZONA DE TEXTO: interior do card branco
+     * O card branco ocupa aproximadamente:
+     *   left: 80px, top: 220px, width: 920px, height: 760px
+     * Texto é centralizado dentro dessa área.
+     */
+    .zone-content {
+      position: absolute;
+      left: 100px;
+      top: 240px;
+      width: 880px;
+      height: 720px;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 100px;
+      gap: 24px;
+    }
+
+    /* ZONA: Pre-headline */
+    .zone-pre-headline {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: {{COLOR_PRIMARY}};
+      text-align: center;
+      display: none;
+    }
+
+    /* ZONA: Headline */
+    .zone-headline {
+      font-size: 54px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #1A1A1A;
+      text-align: center;
+    }
+
+    .zone-headline .destaque {
+      color: {{COLOR_PRIMARY}};
+    }
+
+    /* Linha divisória */
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: {{COLOR_PRIMARY}};
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* ZONA: Subheadline */
+    .zone-subheadline {
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: #444444;
+      text-align: center;
+      max-width: 680px;
+    }
+
+    /* ZONA: CTA */
+    .zone-cta {
+      font-size: 17px;
+      font-weight: 700;
+      color: {{COLOR_PRIMARY}};
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Imagem original da referência como fundo (foto + overlay já aplicados) -->
+  <div class="bg">
+    <img src="../_assets/referencias/Post 14-card-foto.png" alt="Fundo">
+  </div>
+
+  <!-- Texto sobreposto dentro do card branco -->
+  <div class="zone-content">
+    <div class="zone-pre-headline">{{PRE_HEADLINE}}</div>
+    <div class="zone-headline">{{HEADLINE}}</div>
+    <div class="divider"></div>
+    <div class="zone-subheadline">{{SUBHEADLINE}}</div>
+    <div class="zone-cta">{{CTA}}</div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080">
+  <link href="https://fonts.googleapis.com/css2?family={{FONT_FAMILY}}:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      font-family: '{{FONT_FAMILY}}', sans-serif;
+      background: #4BBFD6;
+      position: relative;
+    }
+
+    /*
+     * CAMADA 1 — foto selecionada pelo Thiago (fundo, preenche o frame inteiro)
+     * A transparência do PNG acima vai revelar a foto apenas na zona do card.
+     */
+    .layer-photo {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .layer-photo img {
+      width: 1080px;
+      height: 1350px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /*
+     * CAMADA 2 — PNG transparente da referência
+     * Sobrepõe a foto, revelando-a apenas na área transparente (interior do card).
+     * O símbolo WiFi ciano e a barra inferior são sólidos e ficam na frente da foto.
+     */
+    .layer-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    .layer-overlay img {
+      width: 1080px;
+      height: 1350px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /*
+     * CAMADA 3 — texto
+     *
+     * PNG 01 — anatomia da imagem (1080×1350):
+     *   - Card branco: ocupa ~left 30px, top 200px, width 740px, height 760px
+     *   - Símbolo WiFi ciano: canto superior direito, sólido (não sobrepor texto aqui)
+     *   - Barra petróleo: ~top 960px, height 18px (separador embaixo do card)
+     *   - Área abaixo da barra: top 978px → 1350px (zona livre para texto/logo)
+     *
+     * ZONA DE TEXTO SUPERIOR — acima do card (fundo azul ciano visível)
+     *   top: 80px, height: 120px — pre-headline + headline curta
+     *
+     * ZONA DE TEXTO INFERIOR — abaixo da barra petróleo
+     *   top: 990px, height: 360px — subheadline, CTA, logo
+     */
+
+    /*
+     * ZONA DE TEXTO — dentro do card branco
+     * PNG 01: card ocupa left ~60px, top ~320px, width ~690px, height ~670px
+     * Texto centralizado (igual ao t21).
+     */
+    .zone-content {
+      position: absolute;
+      left: 60px;
+      top: 320px;
+      width: 680px;
+      height: 620px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 80px;
+      gap: 24px;
+    }
+
+    .zone-pre-headline {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: {{COLOR_PRIMARY}};
+      text-align: center;
+      display: none;
+    }
+
+    .zone-headline {
+      font-size: 54px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #1A1A1A;
+      text-align: center;
+    }
+
+    .zone-headline .destaque {
+      color: {{COLOR_PRIMARY}};
+    }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: {{COLOR_PRIMARY}};
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .zone-subheadline {
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: #444444;
+      text-align: center;
+      max-width: 580px;
+    }
+
+    .zone-cta {
+      font-size: 17px;
+      font-weight: 700;
+      color: {{COLOR_PRIMARY}};
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CAMADA 1: foto selecionada pelo agente Thiago -->
+  <div class="layer-photo">
+    <img src="{{IMAGE_URL}}" alt="{{IMAGE_ALT}}">
+  </div>
+
+  <!-- CAMADA 2: PNG transparente — revela a foto dentro do card, cobre o resto -->
+  <div class="layer-overlay">
+    <img src="../_assets/referencias/PNG-01-card-wifi.png" alt="overlay">
+  </div>
+
+  <!-- CAMADA 3: texto dentro do card branco -->
+  <div class="zone-content">
+    <div class="zone-pre-headline">{{PRE_HEADLINE}}</div>
+    <div class="zone-headline">{{HEADLINE}}</div>
+    <div class="divider"></div>
+    <div class="zone-subheadline">{{SUBHEADLINE}}</div>
+    <div class="zone-cta">{{CTA}}</div>
+  </div>
+
+</body>
+</html>

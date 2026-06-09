@@ -1,0 +1,22 @@
+# Arquivos temporários e de build
+_temp/
+node_modules/
+
+# Artes produzidas (cada instalação gera as suas)
+outputs/*
+!outputs/.gitkeep
+
+# Imagens baixadas/geradas durante o uso (mantém apenas referências e logo)
+_assets/img-*.jpg
+_assets/img-*.jpeg
+_assets/img-*.png
+_assets/teste-*.png
+
+# Segredos — nunca versionar chaves de API
+.env
+.env.local
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini

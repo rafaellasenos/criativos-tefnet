@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080">
+  <link href="https://fonts.googleapis.com/css2?family={{FONT_FAMILY}}:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      font-family: '{{FONT_FAMILY}}', sans-serif;
+      position: relative;
+    }
+
+    /* FUNDO: imagem original da referência */
+    .bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .bg img {
+      width: 1080px;
+      height: 1350px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /*
+     * ZONA SUPERIOR — área ciano
+     * Curva petróleo começa em ~580px do topo.
+     * Texto ocupa a faixa: top 80px até ~540px.
+     * Contém: pre-headline, headline, divider, subheadline
+     */
+    .zone-top {
+      position: absolute;
+      left: 108px;
+      top: 60px;
+      width: 864px;
+      height: 510px;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+    }
+
+    .zone-pre-headline {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.75);
+      text-align: center;
+      display: none;
+    }
+
+    .zone-headline {
+      font-size: 74px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #FFFFFF;
+      text-align: center;
+    }
+
+    .zone-headline .destaque {
+      background: {{COLOR_SECONDARY}};
+      padding: 2px 14px;
+      border-radius: 4px;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.55);
+      flex-shrink: 0;
+    }
+
+    .zone-subheadline {
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.88);
+      text-align: center;
+    }
+
+    /*
+     * ZONA INFERIOR — área petróleo (abaixo do logo ~900px)
+     * Logo da imagem ocupa ~880px–960px.
+     * Texto ocupa a faixa: top 980px até 1270px.
+     * Contém: subheadline2, cta
+     */
+    .zone-bottom {
+      position: absolute;
+      left: 108px;
+      top: 720px;
+      width: 864px;
+      height: 150px;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .zone-subheadline2 {
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.85);
+      text-align: center;
+    }
+
+    .zone-cta {
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Imagem original da referência como fundo -->
+  <div class="bg">
+    <img src="../_assets/referencias/Post 11-curva.png" alt="Fundo">
+  </div>
+
+  <!-- ZONA SUPERIOR: headline principal na área ciano -->
+  <div class="zone-top">
+    <div class="zone-pre-headline">{{PRE_HEADLINE}}</div>
+    <div class="zone-headline">{{HEADLINE}}</div>
+    <div class="divider"></div>
+    <div class="zone-subheadline">{{SUBHEADLINE}}</div>
+  </div>
+
+  <!-- ZONA INFERIOR: complemento na área petróleo -->
+  <div class="zone-bottom">
+    <div class="zone-subheadline2">{{SUBHEADLINE_2}}</div>
+    <div class="zone-cta">{{CTA}}</div>
+  </div>
+
+</body>
+</html>

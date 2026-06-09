@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080">
+  <link href="https://fonts.googleapis.com/css2?family={{FONT_FAMILY}}:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      font-family: '{{FONT_FAMILY}}', sans-serif;
+      position: relative;
+    }
+
+    /* FUNDO: imagem original da referência */
+    .bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .bg img {
+      width: 1080px;
+      height: 1350px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /*
+     * ZONA ESCURA (topo) — área petróleo acima do vértice do V
+     * Vértice em ~670px. Logo em ~top 50px centralizado (já na imagem).
+     * Headline grande ocupa a faixa: top 140px até ~620px.
+     */
+    .zone-top {
+      position: absolute;
+      left: 108px;
+      top: 130px;
+      width: 864px;
+      height: 500px;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+
+    /* ZONA: Pre-headline */
+    .zone-pre-headline {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.70);
+      text-align: center;
+      display: none;
+      margin-bottom: 20px;
+    }
+
+    /* ZONA: Headline — grande, zona escura */
+    .zone-headline {
+      font-size: 100px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: #FFFFFF;
+      text-align: center;
+    }
+
+    .zone-headline .destaque {
+      background: {{COLOR_PRIMARY}};
+      padding: 0 16px;
+      border-radius: 6px;
+    }
+
+    /*
+     * ZONA CIANO (base) — área ciano abaixo do vértice
+     * Vértice em ~670px. Subheadline + CTA: top 720px até 1242px.
+     */
+    .zone-bottom {
+      position: absolute;
+      left: 108px;
+      top: 720px;
+      width: 864px;
+      height: 520px;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    /* Linha divisória */
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.55);
+      flex-shrink: 0;
+    }
+
+    /* ZONA: Subheadline */
+    .zone-subheadline {
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.90);
+      text-align: center;
+    }
+
+    /* ZONA: CTA */
+    .zone-cta {
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Imagem original da referência como fundo -->
+  <div class="bg">
+    <img src="../_assets/referencias/Post 13-angulo-v.png" alt="Fundo">
+  </div>
+
+  <!-- ZONA ESCURA: headline na área petróleo (topo) -->
+  <div class="zone-top">
+    <div class="zone-pre-headline">{{PRE_HEADLINE}}</div>
+    <div class="zone-headline">{{HEADLINE}}</div>
+  </div>
+
+  <!-- ZONA CIANO: subheadline + CTA na área ciano (base) -->
+  <div class="zone-bottom">
+    <div class="divider"></div>
+    <div class="zone-subheadline">{{SUBHEADLINE}}</div>
+    <div class="zone-cta">{{CTA}}</div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080">
+  <link href="https://fonts.googleapis.com/css2?family={{FONT_FAMILY}}:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      font-family: '{{FONT_FAMILY}}', sans-serif;
+      position: relative;
+    }
+
+    /*
+     * CAMADA 1 — foto selecionada pelo Thiago
+     * Fica visível apenas na metade direita (área branca/transparente do PNG 03)
+     */
+    .layer-photo {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .layer-photo img {
+      width: 1080px;
+      height: 1350px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /*
+     * CAMADA 2 — PNG 03 transparente
+     * Lado esquerdo: petróleo sólido (~0 a 580px)
+     * Lado direito: branco com WiFi ciano (~580px a 1080px) — transparente para revelar a foto
+     */
+    .layer-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    .layer-overlay img {
+      width: 1080px;
+      height: 1350px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /*
+     * CAMADA 3 — texto
+     * Zona de texto: lado esquerdo petróleo (left 0, width ~560px)
+     * Texto em branco, centralizado verticalmente
+     */
+    .zone-content {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 560px;
+      height: 1350px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 80px 60px;
+      gap: 28px;
+    }
+
+    .zone-pre-headline {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #4BBFD6;
+      display: none;
+    }
+
+    .zone-headline {
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #FFFFFF;
+      text-align: left;
+    }
+
+    .zone-headline .destaque {
+      color: #4BBFD6;
+    }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: #4BBFD6;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .zone-subheadline {
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: rgba(255,255,255,0.85);
+      text-align: left;
+    }
+
+    .zone-cta {
+      font-size: 15px;
+      font-weight: 700;
+      color: #4BBFD6;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CAMADA 1: foto selecionada pelo agente Thiago -->
+  <div class="layer-photo">
+    <img src="{{IMAGE_URL}}" alt="{{IMAGE_ALT}}">
+  </div>
+
+  <!-- CAMADA 2: PNG 03 — split petróleo/branco com WiFi -->
+  <div class="layer-overlay">
+    <img src="../_assets/referencias/PNG-03-split-petroleo.png" alt="overlay">
+  </div>
+
+  <!-- CAMADA 3: texto no lado esquerdo petróleo -->
+  <div class="zone-content">
+    <div class="zone-pre-headline">{{PRE_HEADLINE}}</div>
+    <div class="zone-headline">{{HEADLINE}}</div>
+    <div class="divider"></div>
+    <div class="zone-subheadline">{{SUBHEADLINE}}</div>
+    <div class="zone-cta">{{CTA}}</div>
+  </div>
+
+</body>
+</html>
